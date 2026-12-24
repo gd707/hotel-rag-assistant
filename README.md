@@ -4,7 +4,7 @@ A Streamlit chatbot for the **fictional Grand Horizon Hotel** chain (Chennai, Ba
 guest and employee questions **only from approved hotel documents**, cites the source file and page, keeps
 properties separate, and stops guests from reaching internal employee SOPs.
 
-> All hotel names, prices, timings and policies are **synthetic sample data** created for a student assignment.
+> All hotel names, prices, timings and policies are **synthetic sample data** created for a learning project.
 
 ---
 
@@ -26,11 +26,26 @@ properties separate, and stops guests from reaching internal employee SOPs.
 
 ---
 
+## Screenshots
+
+### Guest question
+![Guest question](docs/screenshots/01_guest_checkin.png)
+
+### Guest blocked from SOP
+![Guest blocked from SOP](docs/screenshots/02_guest_blocked_sop.png)
+
+### Employee SOP
+![Employee SOP](docs/screenshots/03_employee_sop.png)
+
+### Compare properties
+![Compare properties](docs/screenshots/04_compare_properties.png)
+
+### Follow-up rewrite
+![Follow-up rewrite](docs/screenshots/05_followup_rewrite.png)
+
+---
+
 ## Architecture
-
-![Architecture diagram](docs/architecture.png)
-
-The same flow in text (Mermaid, renders on GitHub):
 
 ```mermaid
 flowchart TD
@@ -78,7 +93,7 @@ flowchart TD
 | Embeddings | `all-MiniLM-L6-v2` (sentence-transformers) | Free, runs locally, no API key, small (384-dim) and good enough for short hotel documents. English only |
 | Vector DB | ChromaDB | Persistent on disk, built-in metadata filtering (needed for property and role filters). FAISS is faster at scale but has no native metadata filtering, so the filter would have to be hand-built |
 | LLM | Gemini (`gemini-3.5-flash-lite`) via Google AI Studio | Free tier, low latency, follows grounding instructions well. Model name is configurable in `.env` |
-| Chunk size | 800 chars / 150 overlap | Matches the assignment's starting point; hotel policies are short, so most sections fit in one or two chunks |
+| Chunk size | 800 chars / 150 overlap | Hotel policies are short, so most sections fit in one or two chunks |
 | Distance threshold | 0.92 | Calibrated on all 23 on-topic test questions with `evaluation/check_distances.py`: the highest on-topic distance is 0.86, clearly unrelated questions are 0.95. A first cut-off of 0.80 wrongly blocked "Is Wi-Fi free?" (0.86), so it was raised |
 
 ---
@@ -91,7 +106,7 @@ Enforced in the retrieval pipeline, not only in the UI:
 2. **Defence in depth.** After retrieval each chunk is checked again, and a code guard blocks questions that name another property.
 3. **History isolation.** Conversation memory only uses messages from the same role and property chat; the chat is wiped on any switch, so earlier answers cannot leak across roles.
 
-Other points: API keys live in `.env` (git-ignored); only the Employee role can upload documents; data is synthetic. Roles are **simulated with a selector**, not a real login.
+Other points: API keys come from a system environment variable or `.env` (git-ignored); only the Employee role can upload documents; data is synthetic. Roles are **simulated with a selector**, not a real login.
 
 ---
 
@@ -142,6 +157,8 @@ copy .env.example .env          # then open .env and paste your GOOGLE_API_KEY
 streamlit run app.py
 ```
 
+`GOOGLE_API_KEY` can also be set as a system environment variable.
+
 Python 3.11+ is required. Linux / macOS: `python3 -m venv .venv`, `source .venv/bin/activate`, `cp .env.example .env`.
 
 ### Configuration (`.env`)
@@ -162,7 +179,7 @@ Run: `python evaluation/evaluate_rag.py` (stop Streamlit first). It asks all 24 
 
 | Metric | Result |
 |---|---|
-| Questions | 24 (the assignment's 20 plus 4 multi-property questions) |
+| Questions | 24, including multi-property cases |
 | Retrieval hit@5 (expected file in top 5) | **23 / 23** scored (Q16 is out-of-scope and checked by reading the answer) |
 | Retrieval hit@1 (expected file ranked first) | 16 / 19 single-file questions |
 | Guest asking an employee-only question (Q12) | No employee SOP content retrieved or shown |
@@ -177,7 +194,7 @@ Answers were also read manually; no invented prices, timings or policies were fo
 
 ---
 
-## Demo script (the five cases required by the assignment)
+## Demo script
 
 | Case | Setup | Question | Expected |
 |---|---|---|---|
@@ -189,26 +206,6 @@ Answers were also read manually; no invented prices, timings or policies were fo
 | Out-of-scope | Chennai, Guest | What is the hotel's stock market performance? | "Not available" |
 | Follow-up memory | Chennai, Guest | What time is check-in? then And checkout? | 2:00 PM then 11:00 AM |
 | Property isolation | Chennai, Guest | What about Mumbai? | Asks to switch the property selector |
-
-## Screenshots
-
-Add your screenshots to `docs/screenshots/` with these names:
-
-| File | Shows |
-|---|---|
-| `01_guest_checkin.png` | Guest question with sources |
-| `02_guest_blocked_sop.png` | Guest blocked from employee SOP |
-| `03_employee_sop.png` | Employee getting the SOP answer |
-| `04_compare_properties.png` | Multi-property comparison |
-| `05_followup_rewrite.png` | Follow-up with "Searched as" line |
-
-![Guest question](docs/screenshots/01_guest_checkin.png)
-![Guest blocked from SOP](docs/screenshots/02_guest_blocked_sop.png)
-![Employee SOP](docs/screenshots/03_employee_sop.png)
-![Compare properties](docs/screenshots/04_compare_properties.png)
-![Follow-up rewrite](docs/screenshots/05_followup_rewrite.png)
-
----
 
 ## Known limitations and future work
 
