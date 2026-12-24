@@ -157,7 +157,14 @@ copy .env.example .env          # then open .env and paste your GOOGLE_API_KEY
 streamlit run app.py
 ```
 
-`GOOGLE_API_KEY` can also be set as a system environment variable.
+### API key
+
+Get a key from [Google AI Studio](https://aistudio.google.com/apikey), then use **either** option:
+
+- **`.env` file:** `GOOGLE_API_KEY=your_key_here`
+- **Windows environment variable:** run `setx GOOGLE_API_KEY "your_key_here"`, then close the terminal (and VS Code) and open it again.
+
+If both are set, the environment variable is used.
 
 Python 3.11+ is required. Linux / macOS: `python3 -m venv .venv`, `source .venv/bin/activate`, `cp .env.example .env`.
 
