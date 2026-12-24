@@ -1,0 +1,98 @@
+[
+  {
+    "path": "data/chennai/hotel_info.pdf",
+    "hotel_id": "chennai",
+    "doc_type": "hotel_info",
+    "access_level": "guest"
+  },
+  {
+    "path": "data/chennai/room_details.pdf",
+    "hotel_id": "chennai",
+    "doc_type": "room_details",
+    "access_level": "guest"
+  },
+  {
+    "path": "data/chennai/amenities.pdf",
+    "hotel_id": "chennai",
+    "doc_type": "amenities",
+    "access_level": "guest"
+  },
+  {
+    "path": "data/chennai/restaurant.pdf",
+    "hotel_id": "chennai",
+    "doc_type": "restaurant",
+    "access_level": "guest"
+  },
+  {
+    "path": "data/chennai/guest_policies.docx",
+    "hotel_id": "chennai",
+    "doc_type": "guest_policies",
+    "access_level": "guest"
+  },
+  {
+    "path": "data/bangalore/hotel_info.pdf",
+    "hotel_id": "bangalore",
+    "doc_type": "hotel_info",
+    "access_level": "guest"
+  },
+  {
+    "path": "data/bangalore/room_details.pdf",
+    "hotel_id": "bangalore",
+    "doc_type": "room_details",
+    "access_level": "guest"
+  },
+  {
+    "path": "data/bangalore/amenities.pdf",
+    "hotel_id": "bangalore",
+    "doc_type": "amenities",
+    "access_level": "guest"
+  },
+  {
+    "path": "data/bangalore/restaurant.pdf",
+    "hotel_id": "bangalore",
+    "doc_type": "restaurant",
+    "access_level": "guest"
+  },
+  {
+    "path": "data/bangalore/guest_policies.txt",
+    "hotel_id": "bangalore",
+    "doc_type": "guest_policies",
+    "access_level": "guest"
+  },
+  {
+    "path": "data/mumbai/hotel_info.pdf",
+    "hotel_id": "mumbai",
+    "doc_type": "hotel_info",
+    "access_level": "guest"
+  },
+  {
+    "path": "data/mumbai/room_details.pdf",
+    "hotel_id": "mumbai",
+    "doc_type": "room_details",
+    "access_level": "guest"
+  },
+  {
+    "path": "data/mumbai/amenities.pdf",
+    "hotel_id": "mumbai",
+    "doc_type": "amenities",
+    "access_level": "guest"
+  },
+  {
+    "path": "data/mumbai/restaurant.pdf",
+    "hotel_id": "mumbai",
+    "doc_type": "restaurant",
+    "access_level": "guest"
+  },
+  {
+    "path": "data/mumbai/guest_policies.pdf",
+    "hotel_id": "mumbai",
+    "doc_type": "guest_policies",
+    "access_level": "guest"
+  },
+  {
+    "path": "data/employee_sop/employee_guidelines.pdf",
+    "hotel_id": "all",
+    "doc_type": "employee_sop",
+    "access_level": "employee"
+  }
+]
